@@ -28,3 +28,4 @@ On every push to `main`, `.github/workflows/ci-cd.yml`:
 1. Runs `npm ci`, `npm run lint`, and `npm run build`.
 2. Builds and pushes `ghcr.io/shreyasprabh/to-do-frontend:latest` (and `:<commit-sha>`).
 3. *(Optional)* Updates only the `frontend` container on AWS EC2 when the `deploy:` job is uncommented.
+
