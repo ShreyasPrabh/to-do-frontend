@@ -77,24 +77,23 @@ jobs:
           cache-to: type=gha,mode=max
 
   # ---------------------------------------------------------
-  # Job 3 (Optional CD): Deploy updated frontend container to EC2
-  # Uncomment after setting up EC2 and adding GitHub Secrets:
-  # SERVER_HOST, SERVER_USER, SERVER_SSH_KEY
+  # Job 3 (CD): Deploy updated frontend container to AWS EC2
   # ---------------------------------------------------------
-  # deploy:
-  #   name: Deploy Frontend to EC2
-  #   runs-on: ubuntu-latest
-  #   needs: [docker-build-push]
-  #   if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-  #   steps:
-  #     - name: Deploy via SSH
-  #       uses: appleboy/ssh-action@v1.2.0
-  #       with:
-  #         host: ${{ secrets.SERVER_HOST }}
-  #         username: ${{ secrets.SERVER_USER }}
-  #         key: ${{ secrets.SERVER_SSH_KEY }}
-  #         script: |
-  #           cd ~/to-do-backend
-  #           docker compose -f docker-compose.prod.yml pull frontend
-  #           docker compose -f docker-compose.prod.yml up -d frontend
-  #           docker image prune -f
+  deploy:
+    name: Deploy Frontend to EC2
+    runs-on: ubuntu-latest
+    needs: [docker-build-push]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          script: |
+            cd ~/to-do-backend
+            docker compose -f docker-compose.prod.yml pull frontend
+            docker compose -f docker-compose.prod.yml up -d frontend
+            docker image prune -f
+
